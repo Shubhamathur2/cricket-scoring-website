@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="container">
+
+        <div class="logo"><img src="https://static.cricbuzz.com/images/cb_logo.svg" alt=""></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Live</a></li>
+                <li><a href="#">Schedule</a></li>
+                <li><a href="#">Archive</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+<div class="container">
+  <div id="matches"></div>
+</div>
+
+<div class="container">
+  <div id="series"></div>
+</div>
+
+<script>
+async function data() {
+    let a = await fetch("https://api.cricapi.com/v1/currentMatches?apikey=9ec5b639-8ef7-4dd7-a3c7-8acd43f31dfc&offset=0");
+    let b = await a.json();
+    console.log("API Response:", b); // debug
+
+    let htmldata = "";
+
+    if (b && b.data && Array.isArray(b.data)) {
+        b.data.forEach((apidata) => {
+            let score1 = "", over1 = "", wicket1 = "", score2 = "", over2 = "", wicket2 = "";
+
+            if (apidata.matchStarted && apidata.score && apidata.score.length > 0) {
+                score1   = apidata.score[0]?.r || "";
+                over1    = apidata.score[0]?.o || "";
+                wicket1  = apidata.score[0]?.w || "";
+                score2   = apidata.score[1]?.r || "";
+                over2    = apidata.score[1]?.o || "";
+                wicket2  = apidata.score[1]?.w || "";
+            }
+
+            // trim long titles
+            let title = apidata.name || "";
+            if (title.length > 30) {
+                title = title.substring(0, 30) + "...";
+            }
+
+            htmldata += `
+            <div class="match-card">
+                <div class="match-header">
+                    <h6 class="match-title">${title}</h6>
+                    <span class="match-format">${apidata.matchType}</span>
+                </div>
+                <div class="team-details">
+                    <h3 class="team-name">${apidata.teams[0] || ""}</h3>
+                    <h3 class="team-score">${score1}/${wicket1} (${over1})</h3>
+                </div>
+                <div class="team-details">
+                    <h3 class="team-name">${apidata.teams[1] || ""}</h3>
+                    <h3 class="team-score">${score2}/${wicket2} (${over2})</h3>
+                </div>
+                <div class="match-state">
+                    <span class="match-status">${apidata.status || ""}</span>
+                </div>
+            </div>`;
+        });
+    } else {
+        htmldata = "<p>No live matches available.</p>";
+    }
+
+    document.getElementById("matches").innerHTML = htmldata;
+}
+
+setInterval(data, 300000); // 300000 ms = 5 minutes
+
+async function seriesData() {
+    try {
+        let response = await fetch("https://api.cricapi.com/v1/series?apikey=9ec5b639-8ef7-4dd7-a3c7-8acd43f31dfc&offset=0");
+        let data = await response.json();
+        console.log("Series API Response:", data); // debug
+
+        let htmldata = "";
+
+        if (data && data.data && Array.isArray(data.data)) {
+            data.data.forEach((series) => {
+                // trim long titles
+                let title = series.name || "";
+                if (title.length > 40) {
+                    title = title.substring(0, 40) + "...";
+                }
+
+                htmldata += `
+                <div class="series-card">
+                    <div class="series-header">
+                        <h6 class="series-title">${title}</h6>
+                        <span class="series-format">${series.type || ""}</span>
+                    </div>
+                    <div class="series-details">
+                        <p><strong>Start:</strong> ${series.startDate || "N/A"}</p>
+                        <p><strong>End:</strong> ${series.endDate || "N/A"}</p>
+                        <p><strong>Status:</strong> ${series.status || "Ongoing"}</p>
+                    </div>
+                </div>`;
+            });
+        } else {
+            htmldata = "<p>No ongoing series available.</p>";
+        }
+
+        document.getElementById("series").innerHTML = htmldata;
+    } catch (err) {
+        console.error("Error fetching series data:", err);
+        document.getElementById("series").innerHTML = "<p>Error loading series data.</p>";
+    }
+}
+
+// call function on page load
+setInterval(seriesData, 300000);
+
+</script>
+
+</body>
+
+</html>

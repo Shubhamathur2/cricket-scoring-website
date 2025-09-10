@@ -1,0 +1,118 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+p,
+a,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+ul,
+ol,
+span {
+    padding: 0;
+    margin: 0;
+    color: #333;
+    list-style: none;
+    font-family: Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    background-color: rgb(2, 188, 64);
+    width: 120px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+#matches,
+#series {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.match-center {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.match-card, .series-card {
+    width: 31%;
+    background-color: #fff;
+    padding: 15px;
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    margin-bottom: 20px;
+}
+
+.match-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.match-title,
+.match-format {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.match-format {
+    background-color: darkblue;
+    color: #fff;
+    padding: 2px 6px;
+    border-radius: 5px;
+}
+
+
+.team-logo {
+    width: 15px;
+    height: 10px;
+    margin-right: 10px;
+}
+
+.team-name {
+    margin-right: 10px;
+}
+
+
+
+.team-details {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.match-status {
+    color: indianred;
+    font-size: 12px;
+}
